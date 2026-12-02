@@ -3,8 +3,8 @@
 
 | Dato | Valor |
 |---|---|
-| Fecha | 2026-12-01 22:20 |
-| Commit del código | ac05918 (sin cambios) |
+| Fecha | 2026-12-01 22:35 |
+| Commit del código | 14d7ce9 (sin cambios) |
 | Destinos | API http://127.0.0.1:8000 e interfaz http://127.0.0.1:8080 |
 
 Escenarios: 14 de 14 cumplidos
