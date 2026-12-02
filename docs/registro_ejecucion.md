@@ -3,20 +3,20 @@
 
 | Dato | Valor |
 |---|---|
-| Fecha | 2026-11-26 10:12 |
-| Commit del código | 4262e55 (sin cambios) |
+| Fecha | 2026-12-01 22:20 |
+| Commit del código | ac05918 (sin cambios) |
 | Destinos | API http://127.0.0.1:8000 e interfaz http://127.0.0.1:8080 |
 
 Escenarios: 14 de 14 cumplidos
 
-Pruebas automáticas: 127 pasan, 0 fallan
+Pruebas automáticas: 164 pasan, 0 fallan
 
 ## Componentes
 
 | Componente | Modo | Detalle |
 |---|---|---|
-| Modelo | real | OpenAI gpt-4.1-mini |
-| Recuperación | real | Chroma con embeddings text-embedding-3-small sobre corpus/ |
+| Modelo | real | Gemini gemini-3.1-flash-lite |
+| Recuperación | real | Chroma con embeddings gemini-embedding-001 sobre corpus/ |
 | API | real | FastAPI en contenedor, entorno desarrollo |
 | Interfaz | real | FastAPI en contenedor, llama a la API por la red de Compose |
 | Pedidos | simulado | datos de src/negocio.py |
@@ -43,12 +43,12 @@ Pruebas automáticas: 127 pasan, 0 fallan
 
 ## Qué se observó
 
-Los 14 escenarios pasaron por la API y por la interfaz con el modelo real (gpt-4.1-mini) en dos corridas seguidas con el mismo resultado. Las consultas cubiertas por corpus/ tardan entre 1,2 y 2 segundos; la primera de la corrida tardó 7 segundos porque abre el índice. Antes de esta corrida aparecieron dos fallas reales, registradas en docs/bitacora_ajustes.md: el modelo original fue dado de baja por OpenAI (6 de 14) y el servicio citaba fuentes cuando el modelo decía no tener la información (12 de 14).
+Desde el 01-12-2026 el modelo es Gemini (gemini-3.1-flash-lite con embeddings gemini-embedding-001), porque la cuenta de OpenAI quedó sin crédito. Los 14 escenarios pasaron por la API y por la interfaz con el modelo real en dos corridas seguidas con el mismo resultado, y antes en tres corridas seguidas. La mayoría de las consultas tarda entre 0,7 y 5 segundos; la API de Gemini tiene picos (una llamada de prueba tardó 99 s), que el timeout de 12 s con un reintento deja en un 503 controlado. Las fallas reales del camino están en docs/bitacora_ajustes.md: el modelo dado de baja (6 de 14), las fuentes citadas sin respaldo (12 de 14), la cuenta sin crédito (6 de 14) y la redacción variable de gemini-3.5-flash-lite (13 de 14).
 
 ## Qué no se probó
 
-No se usó ningún componente de respaldo: el modelo, la recuperación, la API y la interfaz corrieron reales; solo los pedidos son datos simulados. No se probó con varios usuarios a la vez ni con preguntas fuera de las 14 de escenarios.py, ni el comportamiento cuando OpenAI responde lento o con límite de uso (el servicio devuelve 503, cubierto solo en tests/test_api.py con un modelo simulado). Tampoco se probó la detección de "sin información" con frases distintas a las que reconoce DECLARA_SIN_INFO.
+No se usó ningún componente de respaldo: el modelo, la recuperación, la API y la interfaz corrieron reales; solo los pedidos son datos simulados. No se probó con varios usuarios a la vez ni con preguntas fuera de las 14 de escenarios.py. Un pico de latencia de Gemini durante una corrida puede dar un 503 o un tiempo mayor a 5 s, y eso no se mide en estas dos corridas. Tampoco se probó la detección de "sin información" con frases distintas a las que reconoce DECLARA_SIN_INFO.
 
 ## Siguiente paso
 
-Que otra persona clone el repositorio y repita la corrida siguiendo solo el README (verificación cruzada pendiente), y ampliar escenarios.py con preguntas reales de clientes para medir con más casos la detección de "sin información" y el filtro de inyección.
+Que otra persona haga la prueba de transferencia siguiendo solo el README (transferencia.py sigue sin observaciones) y ampliar escenarios.py con preguntas reales de clientes para medir con más casos la detección de "sin información", el filtro de inyección y la latencia del proveedor.
