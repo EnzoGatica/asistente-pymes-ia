@@ -19,11 +19,22 @@ def clave():
     return os.environ.get(VARIABLE_CLAVE, "")
 
 
+CONSULTAS_POR_MINUTO = 12  # el nivel gratuito de Gemini permite 15 por minuto para este modelo
+_limitador = None
+
+
 def crear_chat():
+    from langchain_core.rate_limiters import InMemoryRateLimiter
     from langchain_google_genai import ChatGoogleGenerativeAI
 
-    # la API tiene picos de latencia (una de 15 llamadas tardó 99 s el 01-12): se corta a los 12 s y se reintenta una vez (max_retries cuenta el primer intento)
-    return ChatGoogleGenerativeAI(model=MODELO, temperature=0, timeout=12, max_retries=2, google_api_key=clave())
+    global _limitador
+    if _limitador is None:
+        # shortcut: limita dentro de un proceso; con varias réplicas de la API hay que pagar el nivel de pago o compartir el límite
+        _limitador = InMemoryRateLimiter(requests_per_second=CONSULTAS_POR_MINUTO / 60, max_bucket_size=1)
+    # sobre el límite, Google responde 429 y el cliente reintenta con espera (13 a 99 s el 01-12); el
+    # limitador evita llegar ahí. timeout de 12 s con un reintento (max_retries cuenta el primer intento)
+    return ChatGoogleGenerativeAI(model=MODELO, temperature=0, timeout=12, max_retries=2, rate_limiter=_limitador,
+                                  google_api_key=clave())
 
 
 def crear_embeddings():
