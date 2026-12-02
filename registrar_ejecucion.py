@@ -57,8 +57,8 @@ def componentes():
 
     modelo = "real" if salud.get("modelo") == "configurado" else "sin clave"
     return [
-        ("Modelo", modelo, f"OpenAI {MODELO}"),
-        ("Recuperación", "real", "Chroma con embeddings text-embedding-3-small sobre corpus/"),
+        ("Modelo", modelo, f"Gemini {MODELO}"),
+        ("Recuperación", "real", "Chroma con embeddings gemini-embedding-001 sobre corpus/"),
         ("API", "real", f"FastAPI en contenedor, entorno {salud.get('entorno')}"),
         ("Interfaz", "real", "FastAPI en contenedor, llama a la API por la red de Compose"),
         ("Pedidos", "simulado", "datos de src/negocio.py"),

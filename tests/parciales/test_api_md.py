@@ -42,6 +42,6 @@ def test_todas_las_operaciones_tienen_ejemplos():
 
 
 def test_contrato_la_condicion_no_muestra_el_valor_de_una_clave():
-    frase = g.condicion({"entorno": {"OPENAI_API_KEY": "clave-de-prueba-123", "ENTORNO": "desarrollo"}})
+    frase = g.condicion({"entorno": {"GEMINI_API_KEY": "clave-de-prueba-123", "ENTORNO": "desarrollo"}})
     assert "clave-de-prueba-123" not in frase
     assert "`ENTORNO=desarrollo`" in frase

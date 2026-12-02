@@ -20,11 +20,11 @@ Cada decisión dice qué se decidió, por qué, qué se descartó y qué cuesta.
 
 ## D-03 Modelo gpt-4.1-mini en una sola constante, con falla a la vista
 
-- **Estado:** vigente
+- **Estado:** reemplazada
 - **Contexto:** El modelo original fue dado de baja (D-02) y el proveedor puede volver a hacerlo o dejar de responder.
 - **Decisión:** MODELO en src/consumir_openai.py vale gpt-4.1-mini. Si el proveedor no responde, la API devuelve 503 con un mensaje estándar en vez de un traceback o una respuesta inventada; /salud dice si hay clave.
 - **Alternativas descartadas:** Responder con un texto genérico sin avisar: oculta el problema a la dueña. Usar varios proveedores con conmutación automática: más claves, más costo y más código para un volumen chico.
-- **Costo:** Cuesta unos USD 0,08 por cada 1.000 consultas en vez de 0,02, y sin OpenAI el servicio no responde consultas (los pedidos sí, porque son datos simulados).
+- **Costo:** Cuesta unos USD 0,08 por cada 1.000 consultas en vez de 0,02, y sin OpenAI el servicio no responde consultas (los pedidos sí, porque son datos simulados). En diciembre de 2026 la cuenta quedó sin crédito y la reemplaza D-08.
 
 ## D-04 Si el contexto no alcanza, no se citan fuentes
 
@@ -57,3 +57,12 @@ Cada decisión dice qué se decidió, por qué, qué se descartó y qué cuesta.
 - **Decisión:** api e interfaz son dos servicios de compose.yaml; la interfaz llama a la API por la red interna. OPENAI_API_KEY entra por variables de entorno al arrancar y buscar_secretos.py revisa archivos, git y la imagen.
 - **Alternativas descartadas:** Una sola imagen con todo: la interfaz heredaría la clave. Pasar la clave con ARG o ENV en el Dockerfile: queda guardada en las capas de la imagen.
 - **Costo:** Dos imágenes que construir y mantener, y la interfaz debe esperar a que la API esté sana para arrancar.
+
+## D-08 Gemini como proveedor del modelo, detrás de src/proveedor.py
+
+- **Estado:** vigente
+- **Contexto:** El 01-12-2026 la cuenta de OpenAI quedó sin crédito (429 credit_balance_exhausted) y todas las consultas respondían 503 (6 de 14 escenarios). Había una llave de Gemini disponible y el Capstone necesitaba el servicio funcionando.
+- **Decisión:** src/proveedor.py concentra el proveedor: chat con gemini-3.1-flash-lite (temperature 0, timeout de 12 s y un reintento) y embeddings con gemini-embedding-001; la clave es GEMINI_API_KEY. El índice de Chroma se rehízo con los embeddings nuevos. Los scripts de los Módulos 1 y 2 quedan con OpenAI tal como se entregaron.
+- **Alternativas descartadas:** Cargar crédito en OpenAI: no dependía del proyecto y no estaba disponible ese día. gemini-3.5-flash-lite: más rápido (0,8 s) pero no acepta temperature y dio resultados distintos entre corridas (14, 13 y 13 de 14). gemini-3.5-flash: más de 15 s por respuesta porque razona antes de contestar.
+- **Costo:** USD 0,25 y 1,50 por millón de tokens de entrada y salida, más caro que gpt-4.1-nano. La latencia de Gemini varía más (de 0,7 a 5 s, con picos que el timeout corta), el detector de "sin información" tuvo que ampliarse para su manera de redactar (bitácora, iteraciones 3 a 5) y cambiar de proveedor obligó a rehacer el índice.
+

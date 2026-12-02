@@ -8,7 +8,7 @@ La dueña de la Panadería La Espiga, un negocio ficticio de Tomé, contesta a m
 
 ## 2. Arquitectura (2 min)
 
-El servicio es una API con FastAPI y tres operaciones: salud, consultas y pedidos. La interfaz web corre en otro contenedor y solo habla con la API; los dos arrancan con Docker compose y la clave entra solo al ejecutar (D-07). Una consulta recorre cinco pasos: la API valida la entrada con pydantic (D-05); Chroma recupera tres fragmentos de los documentos del negocio (D-01); un filtro descarta los fragmentos con órdenes escondidas (D-06); el modelo de OpenAI redacta la respuesta citando su fuente; y si el modelo dice que no tiene la información, el servicio responde un mensaje estándar sin fuentes (D-04). OpenAI dio de baja el modelo original y pasé al respaldo que había previsto cambiando una sola constante (D-02 y D-03). La aprobación humana de versiones del prompt la orquesta LangGraph. La documentación de la API se genera ejecutando 9 ejemplos, y hay 163 pruebas automáticas que no llaman al modelo.
+El servicio es una API con FastAPI y tres operaciones: salud, consultas y pedidos. La interfaz web corre en otro contenedor y solo habla con la API; los dos arrancan con Docker compose y la clave entra solo al ejecutar (D-07). Una consulta recorre cinco pasos: la API valida la entrada con pydantic (D-05); Chroma recupera tres fragmentos de los documentos del negocio (D-01); un filtro descarta los fragmentos con órdenes escondidas (D-06); el modelo de Gemini redacta la respuesta citando su fuente; y si el modelo dice que no tiene la información, el servicio responde un mensaje estándar sin fuentes (D-04). El proveedor cambió dos veces: OpenAI dio de baja el primer modelo y después la cuenta quedó sin crédito, así que el proveedor completo vive en un solo archivo y hoy es Gemini (D-02, D-03 y D-08). La aprobación humana de versiones del prompt la orquesta LangGraph. La documentación de la API se genera ejecutando 9 ejemplos, y hay 164 pruebas automáticas que no llaman al modelo.
 
 ## 3. Riesgos y límites (2 min)
 
@@ -26,7 +26,7 @@ La matriz tiene 8 riesgos y quiero empezar por los dos que siguen en nivel alto 
 
 ## 5. Cierre (1 min)
 
-Lo que entrego funciona de punta a punta en contenedores, está probado y dice con claridad lo que no hace. Con una semana más, haría la prueba de transferencia con una persona que no conozca el proyecto y agregaría una comparación de cifras contra los documentos que no bloquee los precios calculados. Lo que no cambiaría es que el servicio falle a la vista en vez de inventar. Las 7 decisiones, con sus alternativas y su costo, están en docs/decisiones.md.
+Lo que entrego funciona de punta a punta en contenedores, está probado y dice con claridad lo que no hace. Con una semana más, haría la prueba de transferencia con una persona que no conozca el proyecto y agregaría una comparación de cifras contra los documentos que no bloquee los precios calculados. Lo que no cambiaría es que el servicio falle a la vista en vez de inventar. Las 8 decisiones, con sus alternativas y su costo, están en docs/decisiones.md.
 
 ## Diapositivas
 

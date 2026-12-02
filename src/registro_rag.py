@@ -8,7 +8,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from consumir_openai import MODELO, PRECIOS
+from proveedor import MODELO, PRECIOS, crear_chat
 from recuperacion import PROMPT_TEMPLATE, formatear_contexto, recuperar
 
 ARCHIVO_REGISTROS = Path(__file__).resolve().parent.parent / "registros_latencia_costo.jsonl"
@@ -58,9 +58,8 @@ def guardar(registro, archivo=ARCHIVO_REGISTROS):
 
 if __name__ == "__main__":
     load_dotenv()
-    from langchain_openai import ChatOpenAI
 
-    chat_model = ChatOpenAI(model=MODELO, temperature=0)
+    chat_model = crear_chat()
     recuperar("calentamiento", 1)  # abre el vector store antes de medir, para no sumar la carga inicial
     consultas = [(p, 3) for p in sys.argv[1:]] or [
         ("¿Despachan a Penco?", 3),

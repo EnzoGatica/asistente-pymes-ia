@@ -8,7 +8,7 @@ Desde el Módulo 3 funciona como servicio web. Todas las operaciones quedan docu
 - `POST /consultas`: recibe un JSON con el campo "pregunta" y devuelve "respuesta", "fuentes" y "trace_id".
 - `GET /pedidos/{codigo}`: estado de un pedido simulado, con el formato P-0000 (por ejemplo P-1002).
 
-Modelo: OpenAI `gpt-4.1-mini` desde el 25-11-2026, porque `gpt-4.1-nano` fue dado de baja (ver [decisión de modelo](docs/decision-arquitectura.md)); embeddings `text-embedding-3-small`; vector store Chroma; orquestación con LangChain y LangGraph; API con FastAPI; contenedores con Docker Compose. Diseño funcional completo en `docs/ficha_diseno_funcional.md`.
+Modelo: Gemini `gemini-3.1-flash-lite` desde el 01-12-2026, con embeddings `gemini-embedding-001` (D-08 en `docs/decisiones.md`; antes OpenAI, ver [decisión de modelo](docs/decision-arquitectura.md)); vector store Chroma; orquestación con LangChain y LangGraph; API con FastAPI; contenedores con Docker Compose. Diseño funcional completo en `docs/ficha_diseno_funcional.md`.
 
 Proyecto de la Especialización en Desarrollo con IA Generativa (Accenture · Skillnest), construido bloque a bloque sobre la plantilla base del programa.
 
@@ -16,7 +16,7 @@ Proyecto de la Especialización en Desarrollo con IA Generativa (Accenture · Sk
 
 - Docker con Compose. Comprueba con `docker compose version`.
 - Los puertos 8000 y 8080 libres en tu equipo.
-- Una llave de API de OpenAI ([crear una aquí](https://platform.openai.com/api-keys)).
+- Una llave de API de Gemini ([crear una aquí](https://aistudio.google.com/apikey)).
 - Para desarrollar o probar sin Docker: Python 3.14 (la misma versión que usa la imagen) y Git.
 
 ## Instalación
@@ -41,7 +41,7 @@ cp .env.example .env
 
 2. Completa los valores en `.env`. El archivo `.env` está en `.gitignore` y nunca se sube.
 
-- `OPENAI_API_KEY` (secreto): llave de la API de OpenAI. Si queda vacía, el servicio arranca igual, `/salud` informa "sin clave" y las consultas responden 503.
+- `GEMINI_API_KEY` (secreto): llave de la API de Gemini. Si queda vacía, el servicio arranca igual, `/salud` informa "sin clave" y las consultas responden 503.
 - `ENTORNO` (configuración): `desarrollo` o `produccion`. Por omisión, `desarrollo`.
 
 La interfaz recibe la dirección de la API en la variable API_URL, que fija `compose.yaml` (http://api:8000 dentro de la red de Compose); no va en `.env`. Para comprobar la configuración sin mostrar la llave: `python verificar_entorno.py`.
@@ -94,7 +94,7 @@ Para borrar también el índice guardado en el volumen: `docker compose down -v`
 python -m pytest -q
 ```
 
-Las pruebas no llaman a la API de OpenAI: usan embeddings deterministas y un modelo simulado sobre el código real. `tests/test_api.py` recorre la tabla de casos de `casos.py` y `tests/parciales/` prueba cada componente por separado.
+Las pruebas no llaman a la API del modelo: usan embeddings deterministas y un modelo simulado sobre el código real. `tests/test_api.py` recorre la tabla de casos de `casos.py` y `tests/parciales/` prueba cada componente por separado.
 
 Verificadores de cada entrega (los que llaman al modelo real necesitan `.env` con la llave):
 
@@ -116,11 +116,16 @@ Verificadores de cada entrega (los que llaman al modelo real necesitan `.env` co
 | `python verificar_registro.py` | Registro de la ejecución: commit vigente, cifras y secretos (Bloque 41) |
 | `python ejecutar_matriz.py --escribir` | Matriz de pruebas en memoria y su registro `docs/matriz_pruebas.md` (Bloque 42) |
 | `python verificar_matriz.py` | Estructura, trazabilidad y vigencia de la matriz (Bloque 42) |
-| `python verificar_mitigaciones.py` | Ataques, sondas de alucinación y fugas con dobles, sin OpenAI (Bloque 43) |
+| `python verificar_mitigaciones.py` | Ataques, sondas de alucinación y fugas con dobles, sin llamar al modelo (Bloque 43) |
 | `python verificar_riesgos.py` | Matriz de riesgos con su evidencia ejecutada (Bloque 43) |
 | `python verificar_readme.py` | Que este README esté completo y no mienta (Bloque 44) |
 | `python probar_en_frio.py` | Sigue este README en un clon limpio: instala, prueba, arranca y consulta (Bloque 44) |
 | `python verificar_decisiones.py` | Decisiones y limitaciones coherentes con el código y citadas aquí (Bloque 45) |
+| `python generar_api_md.py --comprobar` | Que `docs/api.md` esté al día con el servicio (sin `--comprobar` lo regenera) |
+| `python verificar_transferencia.py` | Registro de la prueba de transferencia `docs/prueba_transferencia.md` (pendiente: falta hacerla con un compañero) |
+| `python medir_guion.py` | El guion `docs/defensa.md`: tiempos, cifras, riesgos y pasos de la demo (Gate 3) |
+| `python ensayo_demo.py` | Ensaya los 7 pasos de la demo y mide si caben en 2 minutos; `--respaldo` escribe `docs/demo_respaldo.md` y `--comprobar` revisa que siga al día (Gate 3) |
+| `python verificar_gate3.py --con-docker --escribir` | Puntaje del Gate 3 con toda la evidencia y el informe `docs/gate3.md`; sin `--con-docker` omite lo que vive en los contenedores (Gate 3) |
 
 ### Scripts por bloque (Módulos 1 y 2)
 
@@ -152,7 +157,7 @@ Verificadores de cada entrega (los que llaman al modelo real necesitan `.env` co
 El detalle de cada una, con las alternativas descartadas y lo que cuesta, está en `docs/decisiones.md`.
 
 - **RAG sobre `corpus/` con Chroma, sin fine-tuning (D-01).** La información del negocio cambia cada mes y vive en documentos que la dueña puede editar; el índice se actualiza solo con los fragmentos que cambiaron. La comparación con fine-tuning está en `decision_personalizacion.md`.
-- **Modelo `gpt-4.1-mini` en una sola constante, con falla a la vista (D-03).** Reemplaza a `gpt-4.1-nano` (D-02), elegido por costo en el Bloque 9 y dado de baja por OpenAI. Si el proveedor no responde, la API devuelve 503 en vez de inventar.
+- **Modelo Gemini en una sola capa, con falla a la vista (D-08).** `src/proveedor.py` crea el chat (`gemini-3.1-flash-lite`, temperature 0, timeout de 12 s y un reintento) y los embeddings; reemplaza a OpenAI (D-02 y D-03), que primero dio de baja `gpt-4.1-nano` y después quedó sin crédito. Si el proveedor no responde, la API devuelve 503 en vez de inventar.
 - **Si el contexto no alcanza, no se citan fuentes (D-04).** Cuando el modelo declara que no tiene la información, el servicio responde un mensaje estándar con "fuentes" vacía.
 - **Un contrato en cada borde (D-05).** La entrada se valida con pydantic (3 a 500 caracteres) y todos los errores tienen la forma "codigo" y "mensaje", sin detalles internos ni lo que envió el cliente.
 - **Defensa en capas contra la inyección (D-06).** Un filtro descarta los fragmentos con órdenes, el prompt trata el contexto como datos y los registros guardan longitud y huella, nunca el texto.
@@ -165,7 +170,7 @@ Las que el código declara con evidencia están en `docs/limitaciones.md`, con s
 - **LIM-01. No reconoce una orden escondida redactada con otras palabras.** El filtro lee patrones (ataque A-03 de `ataques.py`); la dueña revisa la respuesta antes de enviarla.
 - **LIM-02. No detecta un precio inventado que el modelo cita con una fuente real** (sonda H-03 de `alucinaciones.py`); precios y plazos se revisan antes de enviar.
 
-Además, por alcance: los datos del negocio y los pedidos son simulados, no hay conexión con WhatsApp, cada consulta depende de la API de OpenAI (sin ella responde 503) y no se probó con varios usuarios a la vez.
+Además, por alcance: los datos del negocio y los pedidos son simulados, no hay conexión con WhatsApp, cada consulta depende de la API de Gemini (sin ella responde 503) y no se probó con varios usuarios a la vez.
 
 ## Estructura del repositorio
 
@@ -178,11 +183,12 @@ Además, por alcance: los datos del negocio y los pedidos son simulados, no hay 
 - `docs/`: ficha de diseño, diagramas, decisiones, registros y evidencias de cada bloque.
 - `compose.yaml` y `Dockerfile`: cómo se construye y se levanta.
 - Los archivos `verificar_*.py`: comprobaciones ejecutables de cada entrega.
+- `rubrica_gate3.py`, `ensayo_demo.py` y `medir_guion.py`: la rúbrica, la demo y el guion del Gate 3; el informe queda en `docs/gate3.md`.
 
 ## Problemas frecuentes
 
 - **Bind for 0.0.0.0:8000 failed: port is already allocated.** Otro programa usa el puerto (por ejemplo un uvicorn local). Detenlo o cambia el número de la izquierda en "ports" de `compose.yaml`.
-- **`/salud` dice "sin clave" o las consultas responden 503.** Falta `OPENAI_API_KEY` en `.env`. Complétala y recrea los contenedores con `docker compose up -d`.
+- **`/salud` dice "sin clave" o las consultas responden 503.** Falta `GEMINI_API_KEY` en `.env`. Complétala y recrea los contenedores con `docker compose up -d`.
 - **La interfaz responde 502.** La API no está disponible: revisa `docker compose logs api`.
 - **La primera consulta tarda varios segundos.** Está creando el índice; las siguientes son más rápidas.
 - **En PowerShell no se puede activar el entorno virtual.** Ejecuta `Set-ExecutionPolicy -Scope Process Bypass` o usa el Símbolo del sistema.
@@ -252,7 +258,7 @@ Cada actividad, con el archivo que la responde y el commit en que se entregó. D
 
 - Fecha: 2026-10-22
 - Procedimiento: `git clone` en una carpeta nueva, entorno virtual nuevo, `pip install -r requirements.txt`, `.env` desde `.env.example`, `python verificar_entorno.py`, `python -m pytest`, `python servicio_rag.py`.
-- `verificar_entorno.py` detectó correctamente la llave sin completar ("Pendiente: definir OPENAI_API_KEY") y, ya completa, "Entorno listo para la corrida final".
+- `verificar_entorno.py` detectó correctamente la llave sin completar ("Pendiente: definir GEMINI_API_KEY") y, ya completa, "Entorno listo para la corrida final".
 - Pruebas: 70 passed. Servicio: índice creado desde cero en la primera corrida (`indice_creado`), dos respuestas con fuente citada, supervisión pausada y rechazada al responder "n", "Proceso terminado sin errores.", exit 0.
 - Hallazgo corregido antes de este ensayo: `cargar_indice` fallaba al crear el índice desde cero (`delete` con lista vacía en Chroma). Lo detectó `tests/test_gate2.py` y se corrigió; el ensayo confirma que un clon nuevo ya no falla.
 - Seguridad: `grep ana.perez logs/servicio_rag.log` sin resultados; `git status` limpio; `git ls-files` solo muestra `.env.example` (ni `.env`, ni `vectorstore/`, ni logs).

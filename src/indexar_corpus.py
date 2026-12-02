@@ -13,15 +13,14 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 RAIZ = Path(__file__).resolve().parent.parent
 CARPETA_CORPUS = RAIZ / "corpus"
 PERSIST_DIRECTORY = str(RAIZ / "vectorstore")
-MODELO_EMBEDDINGS = "text-embedding-3-small"
 CHUNK_SIZE = 400
 CHUNK_OVERLAP = 60
 
 
 def crear_embeddings():
-    from langchain_openai import OpenAIEmbeddings
+    from proveedor import crear_embeddings as embeddings_del_proveedor
 
-    return OpenAIEmbeddings(model=MODELO_EMBEDDINGS)
+    return embeddings_del_proveedor()
 
 
 def cargar_corpus(carpeta=CARPETA_CORPUS):

@@ -2,7 +2,7 @@
 
 Uso:
     python ejecutar_matriz.py [--matriz matriz_pruebas] [--url http://127.0.0.1:8000] [--escribir]
-Sin --url usa el servicio en memoria (TestClient) con la lógica real: necesita OPENAI_API_KEY en .env.
+Sin --url usa el servicio en memoria (TestClient) con la lógica real: necesita GEMINI_API_KEY en .env.
 """
 import hashlib
 import importlib

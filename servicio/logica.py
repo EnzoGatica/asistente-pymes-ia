@@ -24,10 +24,8 @@ def _obtener_motor():
     global _motor
     if _motor is None:
         from dotenv import load_dotenv
-        from langchain_openai import ChatOpenAI
-
-        from consumir_openai import MODELO
         from indexar_corpus import crear_embeddings
+        from proveedor import crear_chat
 
         from servicio import config
 
@@ -35,7 +33,7 @@ def _obtener_motor():
         config.clave_modelo()  # sin clave falla aquí, con un mensaje claro, y no a mitad de la indexación
         vectorstore, estado = servicio_rag.cargar_indice(crear_embeddings())
         servicio_rag.evento("indice_cargado", **estado)
-        _motor = (vectorstore, ChatOpenAI(model=MODELO, temperature=0))
+        _motor = (vectorstore, crear_chat())
     return _motor
 
 

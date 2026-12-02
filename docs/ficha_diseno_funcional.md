@@ -22,7 +22,7 @@ Fuera de alcance: RF-05 (requiere la cuenta real de WhatsApp Business del negoci
 
 ## 3. Arquitectura de la solución
 Diagrama: docs/diagrama_arquitectura_m3.png (el diagrama del Bloque 8, docs/diagrama_arquitectura.png, sigue describiendo la miniaplicación del Gate 1).
-- Modelo: OpenAI gpt-4.1-mini mediante API (embeddings text-embedding-3-small), con la clave OPENAI_API_KEY en el archivo .env.
+- Modelo: Gemini (gemini-3.1-flash-lite) mediante API, con embeddings gemini-embedding-001 y la clave GEMINI_API_KEY en el archivo .env (desde el 01-12-2026; antes OpenAI, ver D-08 en docs/decisiones.md).
 - Vector store: Chroma persistido en la carpeta vectorstore/, indexado desde corpus/.
 - Orquestación: LangChain para recuperación, filtro de inyección y respuesta con citas; LangGraph para la aprobación humana de versiones del prompt.
 - Exposición: FastAPI con los endpoints POST /consultas y GET /pedidos/{codigo}.

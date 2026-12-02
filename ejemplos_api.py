@@ -6,11 +6,11 @@ entre corridas, las consultas usan el modelo simulado de dobles.py con el texto 
 modelo real el texto de "respuesta" varía, pero la forma es la misma.
 """
 
-SIN_CLAVE = {"OPENAI_API_KEY": "", "ENTORNO": "desarrollo"}
+SIN_CLAVE = {"GEMINI_API_KEY": "", "ENTORNO": "desarrollo"}
 
 EJEMPLOS = [
     {"id": "E-01", "titulo": "El servicio esta listo", "metodo": "GET", "ruta": "/salud",
-     "entorno": {"OPENAI_API_KEY": "x", "ENTORNO": "desarrollo"}},
+     "entorno": {"GEMINI_API_KEY": "x", "ENTORNO": "desarrollo"}},
     {"id": "E-02", "titulo": "Una pregunta que corpus/ responde", "metodo": "POST", "ruta": "/consultas",
      "json": {"pregunta": "¿Despachan a Dichato?"},
      "modelo": "Sí, despachamos a Dichato por $3.500 [despacho.md]."},
@@ -32,5 +32,5 @@ EJEMPLOS = [
 SALUD_CAMPOS = {
     "estado": "ok si el servicio está arriba.",
     "entorno": "Valor de ENTORNO: desarrollo o produccion.",
-    "modelo": "configurado si hay OPENAI_API_KEY; sin clave si no (las consultas responden 503).",
+    "modelo": "configurado si hay GEMINI_API_KEY; sin clave si no (las consultas responden 503).",
 }

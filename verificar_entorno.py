@@ -5,7 +5,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 PAQUETES = ["langchain-core", "langchain-openai", "langchain-chroma", "langgraph", "python-dotenv", "pytest"]
-VARIABLES = ["OPENAI_API_KEY"]
+VARIABLES = ["GEMINI_API_KEY"]
 INDICE_DIR = Path(__file__).resolve().parent / "vectorstore"
 
 try:

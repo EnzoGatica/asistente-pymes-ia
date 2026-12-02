@@ -20,13 +20,13 @@ Comprobar el servicio.
 |-------|-------------|
 | `estado` | ok si el servicio está arriba. |
 | `entorno` | Valor de ENTORNO: desarrollo o produccion. |
-| `modelo` | configurado si hay OPENAI_API_KEY; sin clave si no (las consultas responden 503). |
+| `modelo` | configurado si hay GEMINI_API_KEY; sin clave si no (las consultas responden 503). |
 
 **Ejemplos**
 
 #### E-01. El servicio esta listo
 
-Se obtiene arrancando el servicio con `OPENAI_API_KEY` definida y con `ENTORNO=desarrollo`.
+Se obtiene arrancando el servicio con `GEMINI_API_KEY` definida y con `ENTORNO=desarrollo`.
 
 ```
 curl -s http://127.0.0.1:8000/salud
@@ -50,7 +50,7 @@ Respuesta: estado **200**.
 
 #### E-09. La salud sin la clave del modelo
 
-Se obtiene arrancando el servicio sin `OPENAI_API_KEY` y con `ENTORNO=desarrollo`.
+Se obtiene arrancando el servicio sin `GEMINI_API_KEY` y con `ENTORNO=desarrollo`.
 
 ```
 curl -s http://127.0.0.1:8000/salud
@@ -175,7 +175,7 @@ Respuesta: estado **422**.
 
 #### E-08. Una consulta sin la clave del modelo
 
-Se obtiene arrancando el servicio sin `OPENAI_API_KEY` y con `ENTORNO=desarrollo`.
+Se obtiene arrancando el servicio sin `GEMINI_API_KEY` y con `ENTORNO=desarrollo`.
 
 ```
 curl -s -X POST http://127.0.0.1:8000/consultas \

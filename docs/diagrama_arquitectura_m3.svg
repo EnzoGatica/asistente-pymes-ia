@@ -4,7 +4,7 @@
   </defs>
   <rect width="1200" height="720" fill="#fff"/>
   <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700">Arquitectura del asistente de la Panadería La Espiga (Módulo 3)</text>
-  <text x="600" y="58" text-anchor="middle" font-size="14" fill="#555">Recorrido de una consulta: cliente → FastAPI → Orquestación → Chroma y OpenAI → respuesta con fuentes</text>
+  <text x="600" y="58" text-anchor="middle" font-size="14" fill="#555">Recorrido de una consulta: cliente → FastAPI → Orquestación → Chroma y Gemini → respuesta con fuentes</text>
 
   <!-- Frontera del contenedor -->
   <rect x="250" y="90" width="640" height="560" rx="14" fill="#f7fbff" stroke="#2c7be5" stroke-width="3" stroke-dasharray="12,8"/>
@@ -43,14 +43,14 @@
 
   <!-- .env -->
   <rect x="20" y="575" width="210" height="60" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-  <text x="125" y="602" text-anchor="middle" font-size="15" font-weight="700">.env (OPENAI_API_KEY)</text>
+  <text x="125" y="602" text-anchor="middle" font-size="15" font-weight="700">.env (GEMINI_API_KEY)</text>
   <text x="125" y="622" text-anchor="middle" font-size="11">en el equipo, fuera de la imagen y de Git</text>
 
-  <!-- OpenAI -->
+  <!-- Gemini -->
   <rect x="950" y="235" width="220" height="120" rx="10" fill="#f0f0ff" stroke="#3f3fa0" stroke-width="2"/>
-  <text x="1060" y="268" text-anchor="middle" font-size="16" font-weight="700">OpenAI (API)</text>
-  <text x="1060" y="292" text-anchor="middle" font-size="12">gpt-4.1-nano</text>
-  <text x="1060" y="312" text-anchor="middle" font-size="12">text-embedding-3-small</text>
+  <text x="1060" y="268" text-anchor="middle" font-size="16" font-weight="700">Gemini (API)</text>
+  <text x="1060" y="292" text-anchor="middle" font-size="12">gemini-3.1-flash-lite</text>
+  <text x="1060" y="312" text-anchor="middle" font-size="12">gemini-embedding-001</text>
 
   <!-- Flechas -->
   <line x1="210" y1="280" x2="298" y2="280" stroke="#333" stroke-width="2" marker-end="url(#f)"/>

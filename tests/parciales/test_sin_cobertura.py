@@ -24,3 +24,12 @@ def test_contrato_solo_marca_frases_de_falta_de_informacion():
         ) if DECLARA_SIN_INFO.search(t)
     ]
     assert marcadas == ["No dispongo de información sobre eso.", "No tenemos la información del sueldo."]
+
+
+def test_reconoce_las_frases_de_gemini_sobre_el_contexto():
+    for texto in (
+        "El contexto no entrega información sobre cuánto gana un panadero.",
+        "El contexto no contiene información sobre el wifi.",
+        "No hay información sobre eso en los documentos.",
+    ):
+        assert DECLARA_SIN_INFO.search(texto), texto

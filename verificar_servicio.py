@@ -1,6 +1,6 @@
 """Comprueba /docs y los criterios CA-01 a CA-06 de docs/ficha_diseno_funcional.md contra la lógica real.
 
-CA-01, CA-02 y CA-03 llaman a OpenAI: necesitan OPENAI_API_KEY en .env (cuestan fracciones de centavo).
+CA-01, CA-02 y CA-03 llaman a Gemini: necesitan GEMINI_API_KEY en .env (cuestan fracciones de centavo).
 """
 from fastapi.testclient import TestClient
 

@@ -4,6 +4,8 @@
 - **Estado:** aceptada
 - **Autor:** Enzo Gatica
 
+> **Actualización 01-12-2026:** la cuenta de OpenAI quedó sin crédito y el servicio pasó a Gemini (`gemini-3.1-flash-lite` y `gemini-embedding-001`, en `src/proveedor.py`). La decisión y sus alternativas están en D-08 de `docs/decisiones.md`; lo que sigue queda como registro de la elección original.
+
 > **Actualización 25-11-2026:** OpenAI dio de baja `gpt-4.1-nano` (la API responde 404 "has been deprecated"). Se activó la alternativa de respaldo prevista abajo: `MODELO = "gpt-4.1-mini"` en `src/consumir_openai.py`. El costo por petición sube a ~USD 0,08 por cada 1.000 consultas, que sigue siendo bajo para el volumen de una pyme. El resto de esta decisión se conserva como registro de la elección original.
 
 ## Contexto

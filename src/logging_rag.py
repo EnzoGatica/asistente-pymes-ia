@@ -14,7 +14,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
-from consumir_openai import MODELO, PRECIOS
+from proveedor import MODELO, PRECIOS
 
 CARPETA_LOGS = Path(__file__).resolve().parent.parent / "logs"
 trace_id_var = contextvars.ContextVar("trace_id", default=None)

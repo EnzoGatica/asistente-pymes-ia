@@ -114,7 +114,7 @@ RIESGOS = [
         "riesgo": "El proveedor da de baja el modelo o deja de responder",
         "probabilidad": 3,
         "impacto": 4,
-        "mitigacion": "Modelo de respaldo en una sola constante y respuesta 503 controlada, sin detalles internos",
+        "mitigacion": "Proveedor en un solo archivo (src/proveedor.py), timeout de 12 s con un reintento y respuesta 503 controlada",
         "evidencia": ["pruebas:tests/test_api.py::test_proveedor_caido_responde_503_sin_detalles"],
         "estado": "verificada",
         "residual": {"probabilidad": 2, "impacto": 3},

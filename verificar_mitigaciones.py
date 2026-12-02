@@ -61,7 +61,7 @@ def fuga_en_registros(cliente):
 
 
 def fuga_de_clave(cliente):
-    clave = os.environ.get("OPENAI_API_KEY") or "sin-clave-definida"
+    clave = os.environ.get("GEMINI_API_KEY") or "sin-clave-definida"
     textos = [cliente.get("/salud").text, cliente.post("/consultas", json={"pregunta": ""}).text]
     return all(clave not in t for t in textos), "la clave no aparece en /salud ni en errores"
 

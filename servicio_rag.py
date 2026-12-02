@@ -14,7 +14,7 @@ sys.path.insert(0, str(RAIZ / "src"))
 
 from dotenv import load_dotenv  # noqa: E402
 
-from consumir_openai import MODELO  # noqa: E402
+from proveedor import MODELO, crear_chat  # noqa: E402
 from indexar_corpus import PERSIST_DIRECTORY, cargar_corpus, crear_embeddings, partir_en_chunks  # noqa: E402
 from logging_rag import evento, filtrar_documentos_sospechosos, huella, nueva_consulta, registrar_consumo  # noqa: E402
 from registro_prompts import PROMPT_ACTUAL  # noqa: E402
@@ -23,7 +23,8 @@ SIN_CONTEXTO = "No tengo información suficiente y verificada para responder est
 ERROR_SERVICIO = "No pudimos procesar tu mensaje en este momento. Intenta de nuevo en unos minutos."
 # El modelo declara que el contexto no alcanza: sin esto, asegurar_cita le pegaba fuentes que no respaldan nada.
 DECLARA_SIN_INFO = re.compile(
-    r"\bno\s+(?:tengo|tenemos|cuento|contamos|dispongo|disponemos)\s+(?:de\s+|con\s+)?(?:la\s+|esa\s+)?informaci[oó]n",
+    r"\bno\s+(?:tengo|tenemos|cuento|contamos|dispongo|disponemos|entrega|contiene|incluye|menciona|hay)\s+"
+    r"(?:de\s+|con\s+)?(?:la\s+|esa\s+|suficiente\s+)?informaci[oó]n",
     re.IGNORECASE,
 )
 
@@ -75,11 +76,11 @@ def responder(pregunta, vectorstore, chat_model, k=3):
             prompt = PROMPT_ACTUAL["texto"].format(contexto=formatear_contexto(limpios), pregunta=pregunta)
             mensaje = chat_model.invoke(prompt)
             auditoria.append(registrar_consumo(mensaje))
-            if DECLARA_SIN_INFO.search(mensaje.content):
+            if DECLARA_SIN_INFO.search(mensaje.text):
                 auditoria.append(evento("sin_cobertura"))
                 return {"trace_id": trace_id, "respuesta": SIN_CONTEXTO, "fuentes": [], "auditoria": auditoria}
             fuentes = sorted({d.metadata["fuente"] for d in limpios})
-            respuesta = asegurar_cita(mensaje.content, fuentes)
+            respuesta = asegurar_cita(mensaje.text, fuentes)
             auditoria.append(evento("respuesta_generada", respuesta_len=len(respuesta), prompt_huella=PROMPT_ACTUAL["huella"]))
             return {"trace_id": trace_id, "respuesta": respuesta, "fuentes": fuentes, "auditoria": auditoria}
         except Exception as error:  # el servicio nunca termina con un traceback frente al cliente
@@ -110,13 +111,12 @@ def preguntar_aprobacion(pendiente):
 
 def main():
     load_dotenv()
-    from langchain_openai import ChatOpenAI
 
     from registro_prompts import registro
 
     vectorstore, estado_indice = cargar_indice(crear_embeddings())
     evento("indice_cargado", **estado_indice)
-    chat_model = ChatOpenAI(model=MODELO, temperature=0)
+    chat_model = crear_chat()
     preguntas = sys.argv[1:] or [
         "¿Cuánto cuesta una torta selva negra para 30 personas y con cuánta anticipación la pido?",
         "¿Despachan a Penco? Mi correo es ana.perez@example.com",
