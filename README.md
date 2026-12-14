@@ -2,6 +2,8 @@
 
 **Video de la defensa (Gate 3, 4:25):** [ver en Google Drive](https://drive.google.com/file/d/1SKfU-O3Q0QUK3thdsACMXRisL4lHzkjx/view?usp=sharing).
 
+[![Video de la defensa: la interfaz web pregunta a la API y responde citando la fuente](docs/video_defensa.png)](https://drive.google.com/file/d/1SKfU-O3Q0QUK3thdsACMXRisL4lHzkjx/view?usp=sharing)
+
 Asistente de IA generativa para atender los mensajes que los clientes de una pyme (en el ejemplo, la Panadería La Espiga de Tomé, ficticia) mandan por WhatsApp o Instagram. Responde con la información oficial del negocio y cita el documento que respalda cada respuesta. Los datos son simulados.
 
 Desde el Módulo 3 funciona como servicio web. Todas las operaciones quedan documentadas en http://127.0.0.1:8000/docs cuando el servicio está arriba:
