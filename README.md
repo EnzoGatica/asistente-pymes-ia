@@ -1,5 +1,7 @@
 # Asistente de consultas para pymes
 
+**Video de la defensa (Gate 3, 4:25):** [ver en Google Drive](https://drive.google.com/file/d/1kVkoTY-CiNFBSC6A4bAKESC1iuB77X45/view?usp=sharing). Guion con tiempos en `docs/guion_video.md`.
+
 Asistente de IA generativa para atender los mensajes que los clientes de una pyme (en el ejemplo, la Panadería La Espiga de Tomé, ficticia) mandan por WhatsApp o Instagram. Responde con la información oficial del negocio y cita el documento que respalda cada respuesta. Los datos son simulados.
 
 Desde el Módulo 3 funciona como servicio web. Todas las operaciones quedan documentadas en http://127.0.0.1:8000/docs cuando el servicio está arriba:
